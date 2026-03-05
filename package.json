@@ -1,0 +1,31 @@
+{
+  "name": "solarsolutions",
+  "version": "1.0.0",
+  "description": "",
+  "main": "./src/index.ts",
+  "scripts": {
+    "dev": "pnpm run scrape:solar",
+    "scrape": "pnpm exec tsx src/index.ts",
+    "scrape:solar": "pnpm run scrape -- --site=solarSolutions",
+    "scrape:eisenwarenmesse": "pnpm run scrape -- --site=eisenwarenmesse",
+    "scrape:eisenwarenmesse:page1": "pnpm run scrape -- --site=eisenwarenmesse --start-page=1 --pages-per-run=1 --out=companies.eisenwarenmesse.page1.json",
+    "test": "pnpm exec playwright test",
+    "test:eisenwarenmesse": "pnpm exec playwright test tests/eisenwarenmesse.spec.ts --project=chromium",
+    "format": "pnpm biome format . --write"
+  },
+  "keywords": [],
+  "author": "Jie Wang <hi@jiewa.ng>",
+  "license": "MIT",
+  "packageManager": "pnpm@10.15.1",
+  "devDependencies": {
+    "@biomejs/biome": "2.3.7",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.10.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3",
+    "ultracite": "6.3.6"
+  },
+  "dependencies": {
+    "playwright": "^1.57.0"
+  }
+}
